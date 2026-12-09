@@ -1,3 +1,4 @@
+
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -19,15 +20,19 @@ import { destinations, pageHead } from "@/lib/travel";
 import { PageHeading } from "@/components/travel/shell";
 import { DestinationCard } from "@/components/travel/destination-card";
 import { useTravel } from "@/components/travel/travel-context";
-import mountain from "@/assets/mountain-lake.asset.json";
+
+const mountainImage = "/images/mountain-lake.jpg";
+
 export const Route = createFileRoute("/")({
   head: () => pageHead("Your next adventure starts here"),
   component: Index,
 });
+
 function Index() {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
   const { saved } = useTravel();
+
   return (
     <div className="page dashboard">
       <PageHeading
@@ -40,9 +45,10 @@ function Index() {
           </Link>
         }
       />
+
       <section className="hero">
         <img
-          src={mountain.url}
+          src={mountainImage}
           alt="Turquoise alpine lake surrounded by spectacular mountains"
           width={1904}
           height={816}
@@ -74,6 +80,7 @@ function Index() {
           <span /> <span /> <span />
         </div>
       </section>
+
       <form
         className="search-panel"
         onSubmit={(e) => {
@@ -107,6 +114,7 @@ function Index() {
           <Search size={17} /> Explore destinations
         </button>
       </form>
+
       <section className="quick-stats">
         <div>
           <span className="stat-icon stat-blue">
@@ -138,6 +146,7 @@ function Index() {
           <ArrowUpRight size={16} />
         </Link>
       </section>
+
       <section className="destinations-section">
         <div className="section-heading">
           <div>
@@ -157,6 +166,7 @@ function Index() {
           ))}
         </div>
       </section>
+
       <section className="planning-section">
         <div className="section-heading">
           <div>
@@ -201,6 +211,7 @@ function Index() {
           ))}
         </div>
       </section>
+
       <section className="bottom-banner">
         <div className="banner-compass">
           <Compass size={37} strokeWidth={1.3} />
@@ -213,6 +224,7 @@ function Index() {
           Start planning <ArrowUpRight size={17} />
         </Link>
       </section>
+
       <div className="dashboard-note">
         <Sparkles size={13} /> You’re exploring a frontend preview. Destination prices and
         itineraries are labeled samples, not live AI or booking offers.
